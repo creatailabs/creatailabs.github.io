@@ -72,7 +72,7 @@ nav .btn{min-height:48px;padding:0 22px;margin-left:6px}
 .film .cap{left:8px;right:8px;bottom:8px;border-radius:14px!important;padding:8px 8px 8px 14px}
 .film .cap small{display:block;font-weight:500;font-size:14px;letter-spacing:0;color:rgba(255,255,255,.88);margin-top:2px}
 .film:hover .cap i{background:var(--o)}
-.film .cap small{white-space:nowrap}@media(min-width:761px) and (max-width:1180px){.film.tall .cap i{display:none}}
+.film .cap small{white-space:nowrap}@media(min-width:761px) and (max-width:1180px){.film.tall .cap i{display:none}.stand .cap{padding:7px 7px 7px 12px;gap:6px}.stand .cap b{font-size:15px}.stand .cap i{width:30px;height:30px}}
 .prog{z-index:2;position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--o);transform:scaleX(0);transform-origin:0 0}
 
 /* sections and their feathered light */
@@ -123,7 +123,7 @@ figcaption small{display:block;font-size:14px;color:var(--w);margin-top:6px;opac
 /* commercials */
 .product{--c:#7a2b0a;--x:30%;--x2:88%}
 .product .head{margin-bottom:54px}
-.stand{display:grid;grid-template-columns:1.42fr 1fr 1fr 1fr;column-gap:clamp(12px,2.2vw,34px);align-items:end}
+.stand{display:grid;grid-template-columns:1.36fr repeat(4,minmax(0,1fr));column-gap:clamp(12px,1.7vw,26px);align-items:end}
 .stand figure{display:contents}
 .stand .reel{grid-row:1;border-radius:var(--r) var(--r) 6px 6px}.stand figcaption{grid-row:3;align-self:start}
 .stand .slot,.stand .slot2{grid-row:2;grid-column:1/-1;height:14px}
@@ -174,7 +174,7 @@ figcaption small{display:block;font-size:14px;color:var(--w);margin-top:6px;opac
 .contact :focus-visible{outline-color:#1a0701}
 
 /* the orange piece. .slot is where it rests, #bar is the same piece in flight */
-.slot{position:relative}
+.slot,.slot2{position:relative}
 .pc{position:absolute;left:50%;top:50%;pointer-events:none}
 .bd,.gl{position:absolute;inset:0;border-radius:inherit}
 .bd{background:linear-gradient(105deg,#FF9A72,#FF4D1F 36%,#F03D10 68%,#FF7446);box-shadow:inset 0 0 0 1px rgba(255,215,195,.55),inset 0 0 16px rgba(255,205,180,.4)}
@@ -248,8 +248,10 @@ dialog p{color:var(--w);margin-top:12px;opacity:.85}
  .hang figure:not(:nth-child(2)){padding-top:0}.hang figure:not(:nth-child(2))::before{display:none}
  .four{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
  .stand{grid-template-columns:repeat(2,minmax(0,1fr))}
- .stand figure:nth-of-type(n+3) .reel{grid-row:4;margin-top:34px}.stand figure:nth-of-type(n+3) figcaption{grid-row:6}
- .stand .slot2{display:block;grid-row:5}
+ .stand figure:first-of-type>*{grid-column:1/-1}.stand figure:first-of-type .reel{aspect-ratio:4/5}.stand figure:first-of-type .cap b{font-size:17px}
+ .stand figure:nth-of-type(n+2) .reel{grid-row:4;margin-top:34px}.stand figure:nth-of-type(n+2) figcaption{grid-row:6}
+ .stand figure:nth-of-type(n+4) .reel{grid-row:7}.stand figure:nth-of-type(n+4) figcaption{grid-row:9}
+ .stand .slot2{display:block;grid-row:5}.stand .low{grid-row:8}
  .ugc .in,.estate .in{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}
  .ugc .in>div:first-child,.estate .in>div{grid-column:1/-1;padding-top:0}
  .pool{width:130vw;left:-40vw;height:70%}
@@ -290,8 +292,8 @@ dialog p{color:var(--w);margin-top:12px;opacity:.85}
 <section class="sec jewel" id="jewellery"><div class="top"><h2>Fine jewellery</h2><div class="slot" data-s="ring"></div><p class="lead">Emeralds, gold and big cats, lit like a campaign shoot.</p></div>
  <div class="four"><figure class="rise" data-r="emerald"></figure><figure class="rise" data-r="pehel"></figure><figure class="rise" data-r="panther"></figure><figure class="rise" data-r="tiger"></figure></div></section>
 
-<section class="sec product" id="product"><div class="head"><h2>Commercials</h2><p>Characters, perfume, beauty and food. Each one built around the product.</p></div>
- <div class="stand"><figure data-r="barfi"></figure><figure data-r="orion"></figure><figure data-r="mrucha"></figure><figure data-r="ghee"></figure><div class="slot" data-s="shelf"></div><div class="slot2" data-s2="shelf"></div></div></section>
+<section class="sec product" id="product"><div class="head"><h2>Commercials</h2><p>Shampoo, perfume, make-up and food. Each story is built around the product.</p></div>
+ <div class="stand"><figure data-r="saaf"></figure><figure data-r="barfi"></figure><figure data-r="orion"></figure><figure data-r="mrucha"></figure><figure data-r="ghee"></figure><div class="slot" data-s="shelf"></div><div class="slot2"></div><div class="slot2 low"></div></div></section>
 
 <section class="sec ugc" id="ugc"><div class="in"><div><h2>UGC creators</h2><p class="lead">They talk, react and hold your product like a real creator would. Both of these faces are AI.</p><div class="shutter g"><div class="slot" data-s="rec"></div></div></div>
  <figure class="rise" data-r="truedune"></figure><figure class="rise" data-r="hydro"></figure></div></section>
@@ -312,7 +314,7 @@ dialog p{color:var(--w);margin-top:12px;opacity:.85}
  <ul class="ways"><li><span>WhatsApp or call</span><a href="https://wa.me/917990310543">+91 79903 10543</a><button data-c="+917990310543">Copy</button></li>
   <li><span>Email</span><a href="mailto:theranajay66@gmail.com">theranajay66@gmail.com</a><button data-c="theranajay66@gmail.com">Copy</button></li>
   <li><span>Instagram</span><a href="https://www.instagram.com/creatai.labs/">@creatai.labs</a><button data-c="@creatai.labs">Copy</button></li></ul>
- <p class="fine">The Shelf and Hydro Boost are concept ads, not made for or by MuscleBlaze or Neutrogena. Eastline, PEEDHI and Pehel are concept ads too.</p>
+ <p class="fine">The Shelf and Hydro Boost are concept ads, not made for or by MuscleBlaze or Neutrogena. SAAF, Eastline, PEEDHI and Pehel are concept ads too.</p>
 </section>
 
 <div id="bar" aria-hidden="true"></div>
@@ -332,6 +334,7 @@ const R={
  pehel:['Pehel','The proposal that almost went wrong.','0:43','c'],
  panther:['Panther',"Some stones don't shine. They hunt.",'0:29',''],
  tiger:['Tiger','One walk across the dunes, tiger at her side.','0:08',''],
+ saaf:['SAAF shampoo','It never snows in Mumbai. So why is it snowing?','1:04','c'],
  barfi:['Barfi and Momo','Two tiny AI designers take over a real café, for Plan High.','1:58',''],
  orion:['XLNC Orion','A wolf in a suit, and the perfume he leaves behind.','0:52',''],
  mrucha:['Mrucha Beauty','A buy 2, get 1 offer, lit like a campaign.','0:26',''],
@@ -398,7 +401,7 @@ function paint(n,p,x,y){n.p.classList.toggle('flood',p.k==='flood');const s=n.p.
 /* lie: a horizontal piece. at: how far down the screen the slot is when the piece lands and leaves */
 const S={bar:{r:0},barbell:{r:90,lie:1,plates:1,round:.5,at:[.86,.24]},rail:{r:90,lie:1,round:.5,at:[.86,-.03]},ring:{r:360,round:.5,hole:.76,gem:1,at:[.76,.14]},
  shelf:{r:270,lie:1,round:.5,at:[.98,.36]},rec:{r:360,round:.5,at:[.84,.1]},door:{r:360,knob:1,at:[.98,.26]},flood:{r:360}};
-const slots=$$('.slot[data-s]'),nodes=slots.map(make),bar=$('bar'),fly=make(bar),hang=document.querySelector('.hang'),s2=document.querySelector('.slot2'),n2=make(s2);let st=[],vh=1,vw=1,on=-1;
+const slots=$$('.slot[data-s]'),nodes=slots.map(make),bar=$('bar'),fly=make(bar),hang=document.querySelector('.hang'),extra=$$('.slot2').map(make);let st=[],vh=1,vw=1,on=-1;
 const shape=(el,k)=>{const w=el.offsetWidth,h=el.offsetHeight,s=S[k];return{k,L:s.lie?w:h,T:s.lie?h:w,r:s.r,round:s.round||0,hole:s.hole||0,gem:s.gem||0,plates:s.plates||0,knob:s.knob||0,open:0}};
 const deck=(o,y)=>{const q=clamp((y-o.in)/(o.out-o.in));return{dy:o.k==='barbell'?mix(vh*.045,-vh*.045,Math.sin(clamp(q*1.1)*Math.PI)):0,open:o.k==='door'?ease(clamp((q-.14)/.52)):0}};
 const rest=(i,y)=>{const o=st[i],d=deck(o,y);paint(nodes[i],{...o,open:d.open},0,d.dy)};
@@ -406,7 +409,7 @@ function measure(){vh=innerHeight;vw=document.documentElement.clientWidth;const 
  st=slots.map((el,i)=>{const b=el.getBoundingClientRect(),o=shape(el,el.dataset.s),at=S[o.k].at||[.8,.26];o.x=b.left+b.width/2;o.cy=b.top+y0+b.height/2;if(i&&o.k==='bar')o.r=360;
   if(o.k==='flood'){o.in=Math.min(b.top+y0-vh*.34,max-2);o.out=1e9}else if(!i){o.in=-1e9;o.out=vh*.05}else{o.in=o.cy-at[0]*vh;o.out=o.cy-at[1]*vh}return o});
  for(let i=0;i<st.length-1;i++){const a=st[i],b=st[i+1],gap=vh*.44;if(b.in-a.out<gap){const m=(a.out+b.in)/2;a.out=m-gap/2;b.in=m+gap/2}}
- st.forEach((o,i)=>{if(o.out<o.in)o.out=o.in+1;rest(i,scrollY)});if(s2.offsetWidth)paint(n2,shape(s2,'shelf'),0,0);on=-1;draw()}
+ st.forEach((o,i)=>{if(o.out<o.in)o.out=o.in+1;rest(i,scrollY)});extra.forEach(n=>n.el.offsetWidth&&paint(n,shape(n.el,'shelf'),0,0));on=-1;draw()}
 const last2=$('contact');let shown=-1;const reveal=v=>{if(v!==shown){shown=v;last2.style.setProperty('--in',v)}};
 function draw(){const y=scrollY;let i=st.length-1;while(i>0&&y<st[i].in)i--;const a=st[i],land=calm||y<=a.out||i===st.length-1;
  if(calm){return}
